@@ -65,7 +65,8 @@ function ClientCallbacks({ slug, onLimit }: { slug: string; onLimit: (info: Limi
     apiClient.setOnSubscription403((data) => {
       const body = data as { error?: string };
       toast.warning(body?.error || 'Your plan does not include this feature.', {
-        action: { label: 'See plans', onClick: () => window.open(SUBSCRIPTIONS_UI_URL, '_blank', 'noopener') },
+        // Plans and upgrades open the subscriptions billing page (owner, 28 November 2026).
+        action: { label: 'See plans', onClick: () => window.open(`${SUBSCRIPTIONS_UI_URL}/billing?service=maskani`, '_blank', 'noopener') },
       });
     });
     apiClient.setOnLimitReached((data) => {
@@ -144,7 +145,7 @@ export function OrgProviders({ children }: { children: ReactNode }) {
               open={!!limit}
               info={limit}
               onClose={() => setLimit(null)}
-              subscribeUrl={SUBSCRIPTIONS_UI_URL}
+              subscribeUrl={`${SUBSCRIPTIONS_UI_URL}/billing?service=maskani`}
               formatCurrency={(v) => kes(v)}
             />
           </MaskaniSubscriptionProvider>
