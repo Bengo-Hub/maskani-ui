@@ -24,7 +24,7 @@ const SERVICE_URLS = {
   auth: AUTH_UI_URL,
 };
 
-export function Header({ title, onMenu }: { title?: string; onMenu: () => void }) {
+export function Header({ title, onMenu, menuControls }: { title?: string; onMenu: () => void; menuControls?: string }) {
   const slug = useSlug();
   const me = useAuthStore((s) => s.me);
   const logout = useAuthStore((s) => s.logout);
@@ -44,7 +44,7 @@ export function Header({ title, onMenu }: { title?: string; onMenu: () => void }
 
   return (
     <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-card px-3 pt-safe sm:h-16 sm:px-5">
-      <IconButton label="Open menu" side="bottom" size="icon-lg" className="lg:hidden" onClick={onMenu}>
+      <IconButton label="Open menu" side="bottom" size="icon-lg" className="lg:hidden" onClick={onMenu} aria-controls={menuControls}>
         <Menu />
       </IconButton>
       <div className="flex min-w-0 flex-1 items-center gap-3">

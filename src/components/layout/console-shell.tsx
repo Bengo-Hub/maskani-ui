@@ -10,7 +10,7 @@ import { AppSplash } from './app-splash';
 import { Header } from './header';
 import { useDefaultProperty } from '@/hooks/use-default-property';
 import { ModuleReadOnly } from './module-read-only';
-import { Sidebar } from './sidebar';
+import { Sidebar, SIDEBAR_ID } from './sidebar';
 import { EmptyState } from '@/components/common/empty-state';
 import { useSlug } from '@/hooks/use-access';
 import { navAllowed, navItemFor } from '@/lib/nav';
@@ -57,10 +57,10 @@ export function ConsoleShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     try { setCollapsed(localStorage.getItem(COLLAPSE_KEY) === '1'); } catch { /* storage blocked */ }
   }, []);
-  const toggle = () => setCollapsed((v) => {
-    try { localStorage.setItem(COLLAPSE_KEY, v ? '0' : '1'); } catch { /* storage blocked */ }
-    return !v;
-  });
+  const onCollapsedChange = (next: boolean) => {
+    try { localStorage.setItem(COLLAPSE_KEY, next ? '1' : '0'); } catch { /* storage blocked */ }
+    setCollapsed(next);
+  };
 
   if (!ready) return <AppSplash />;
 
@@ -84,9 +84,9 @@ export function ConsoleShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="fixed inset-0 flex overflow-hidden bg-background">
-      <Sidebar collapsed={collapsed} onToggle={toggle} mobileOpen={drawer} onMobileOpenChange={setDrawer} />
+      <Sidebar collapsed={collapsed} onCollapsedChange={onCollapsedChange} mobileOpen={drawer} onMobileOpenChange={setDrawer} />
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <Header title={item?.label} onMenu={() => setDrawer(true)} />
+        <Header title={item?.label} onMenu={() => setDrawer(true)} menuControls={SIDEBAR_ID} />
         {/* The shell owns page padding; pages add only a max-w wrapper. min-h-0 lets it scroll. */}
         <main className="min-h-0 flex-1 overflow-y-auto">
           <div className="px-4 py-5 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-6 lg:px-8 lg:pb-8">
