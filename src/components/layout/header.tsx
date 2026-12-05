@@ -8,7 +8,7 @@ import { AccountPanel } from '@bengo-hub/shared-ui-lib/account-panel';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { IconButton, WithTooltip } from '@/components/common/icon-button';
 import { useSlug } from '@/hooks/use-access';
-import { AUTH_UI_URL, TREASURY_UI_URL } from '@/lib/config';
+import { APP_URL, AUTH_UI_URL, TREASURY_UI_URL } from '@/lib/config';
 import { initials } from '@/lib/utils';
 import { useAuthStore, hasPermission } from '@/store/auth';
 import { PropertySwitcher } from './property-switcher';
@@ -16,7 +16,7 @@ import { TenantSwitcher } from './tenant-switcher';
 
 // Literal env expressions so the bundler inlines them (see shared-ui-lib service-registry docs).
 const SERVICE_URLS = {
-  maskani: process.env.NEXT_PUBLIC_APP_URL || 'https://maskaniapp.codevertexafrica.com',
+  maskani: APP_URL,
   treasury: TREASURY_UI_URL,
   erp: process.env.NEXT_PUBLIC_ERP_UI_URL || 'https://erp.codevertexafrica.com',
   notifications: process.env.NEXT_PUBLIC_NOTIFICATIONS_UI_URL || 'https://notifications.codevertexafrica.com',

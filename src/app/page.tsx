@@ -4,7 +4,8 @@ import { EstateLauncher } from '@/components/landing/estate-launcher';
 import { EstateMap } from '@/components/landing/estate-map';
 import { Reveal } from '@/components/landing/reveal';
 import { SiteNav } from '@/components/landing/site-nav';
-import { MARKETPLACE_URL } from '@/lib/config';
+import type { Metadata } from 'next';
+import { APP_URL, MARKETPLACE_URL } from '@/lib/config';
 import { fraunces } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
 
@@ -54,9 +55,39 @@ const STEPS = [
   { n: '03', title: 'Watch it reconcile', body: 'Payments match to units as they arrive, and the dashboard shows who is up to date.' },
 ];
 
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { url: '/', title: 'Maskani: a calmer way to run your estate' },
+};
+
+/** What Maskani is, for search engines. No ratings or prices: the page shows none it can back. */
+const STRUCTURED_DATA = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Maskani',
+    url: APP_URL,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web, Android, iOS',
+    description:
+      'Estate and property management: service charge and water billing with M-Pesa, an owner portal, visitor gate passes, repairs and unit sales on payment plans.',
+    publisher: { '@type': 'Organization', name: 'Codevertex Africa', url: 'https://codevertexafrica.com' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Maskani',
+    url: APP_URL,
+  },
+];
+
 export default function LandingPage() {
   return (
     <div className={cn(fraunces.variable, 'min-h-dvh bg-paper')}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, '\\u003c') }}
+      />
       <SiteNav />
 
       <main>

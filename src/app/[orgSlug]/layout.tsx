@@ -8,7 +8,8 @@ import { OrgProviders } from '@/providers/org-providers';
  */
 export async function generateMetadata({ params }: { params: Promise<{ orgSlug: string }> }): Promise<Metadata> {
   const { orgSlug } = await params;
-  return { manifest: `/${orgSlug}/manifest.webmanifest` };
+  // Workspace, portal, gate and sign-in pages belong to one estate and never belong in search.
+  return { manifest: `/${orgSlug}/manifest.webmanifest`, robots: { index: false, follow: false } };
 }
 
 export default function OrgLayout({ children }: { children: ReactNode }) {

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Outfit, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { ThemeProvider } from '@/components/theme-provider';
+import { APP_URL } from '@/lib/config';
 import splashScreens from '@/lib/splash-screens.json';
 import './globals.css';
 
@@ -19,10 +20,22 @@ export const viewport: Viewport = {
   ],
 };
 
+const DESCRIPTION =
+  'Estate and property management software for Kenya: service charge and water billing with M-Pesa, an owner portal, visitor gate passes, repairs and unit sales on payment plans. By Codevertex.';
+
 export const metadata: Metadata = {
-  title: { default: 'Maskani', template: '%s | Maskani' },
-  description: 'Maskani by Codevertex: estate and property management, owner portal and gate.',
+  metadataBase: new URL(APP_URL),
+  title: { default: 'Maskani: estate management software', template: '%s | Maskani' },
+  description: DESCRIPTION,
   applicationName: 'Maskani',
+  openGraph: {
+    type: 'website',
+    siteName: 'Maskani',
+    locale: 'en_KE',
+    description: DESCRIPTION,
+    images: [{ url: '/images/estate-palms.webp', alt: 'A residential estate lined with palm trees' }],
+  },
+  twitter: { card: 'summary_large_image' },
   manifest: '/manifest.webmanifest',
   icons: {
     icon: [
@@ -40,7 +53,7 @@ export const metadata: Metadata = {
     startupImage: splashScreens,
   },
   formatDetection: { telephone: false },
-  robots: 'noindex, nofollow',
+  // The landing page is public; everything under /{org} and /verify sets noindex in its own layout.
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
