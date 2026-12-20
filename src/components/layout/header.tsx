@@ -8,7 +8,7 @@ import { AccountPanel } from '@bengo-hub/shared-ui-lib/account-panel';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { IconButton, WithTooltip } from '@/components/common/icon-button';
 import { useSlug } from '@/hooks/use-access';
-import { APP_URL, AUTH_UI_URL, TREASURY_UI_URL } from '@/lib/config';
+import { APP_URL, AUTH_UI_URL, SSO_URL, TREASURY_UI_URL } from '@/lib/config';
 import { initials } from '@/lib/utils';
 import { useAuthStore, hasPermission } from '@/store/auth';
 import { PropertySwitcher } from './property-switcher';
@@ -28,6 +28,7 @@ export function Header({ title, onMenu, menuControls }: { title?: string; onMenu
   const slug = useSlug();
   const me = useAuthStore((s) => s.me);
   const logout = useAuthStore((s) => s.logout);
+  const startSSO = useAuthStore((s) => s.startSSO);
   const session = useAuthStore((s) => s.session);
   const { resolvedTheme, setTheme } = useTheme();
   const [accountOpen, setAccountOpen] = useState(false);
@@ -78,6 +79,16 @@ export function Header({ title, onMenu, menuControls }: { title?: string; onMenu
         user={{ name, email: me?.email ?? '' }}
         onSignOut={() => void logout(slug)}
         links={[{ label: 'Profile and security', href: `${AUTH_UI_URL}/dashboard/profile` }]}
+        // Listed only when two or more of the person's organisations use Maskani and they own or
+        // administer them; switching signs in again for that organisation.
+        orgSwitcher={{
+          authApiBase: SSO_URL,
+          getAccessToken: () => useAuthStore.getState().session?.accessToken,
+          service: 'maskani',
+          currentSlug: slug,
+          userKey: me?.email ?? null,
+          onSwitch: (next: string) => void startSSO(next, `/${next}`),
+        }}
       />
     </header>
   );
