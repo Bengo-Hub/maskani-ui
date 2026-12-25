@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { TenantAppSidebar, useTenantBranding } from '@bengo-hub/shared-ui-lib/tenant';
 import type { AppSidebarGroup, AppSidebarItem } from '@bengo-hub/shared-ui-lib/navigation';
+import { useRecapNavBadge } from '@bengo-hub/shared-ui-lib/recap';
 import { useSlug } from '@/hooks/use-access';
 import { navPathActive, splitNavPath, visibleNav, type NavGroup, type NavItem } from '@/lib/nav';
 import { estateName } from '@/lib/utils';
@@ -31,7 +32,7 @@ interface Entry {
  * becomes its own foldable group after it, as does a sub-page that has its own sub-pages
  * (Charges and funds, Lists). A parent whose page no child repeats stays as the group's first row.
  */
-function toGroups(nav: NavGroup[], base: string): { groups: AppSidebarGroup[]; entries: Map<string, Entry> } {
+function toGroups(nav: NavGroup[], base: string, recapBadge?: string): { groups: AppSidebarGroup[]; entries: Map<string, Entry> } {
   const entries = new Map<string, Entry>();
   const groups: AppSidebarGroup[] = [];
 
@@ -43,7 +44,8 @@ function toGroups(nav: NavGroup[], base: string): { groups: AppSidebarGroup[]; e
       exact: parentRow || !!item.children?.length || !!item.exact,
       score: pathname.length * 100 + [...query.keys()].length,
     });
-    return { key, label: item.label, href: `${base}${item.path}`, icon: item.icon ?? fallbackIcon };
+    const badge = item.path === '/reports/year-in-review' ? recapBadge : undefined;
+    return { key, label: item.label, href: `${base}${item.path}`, icon: item.icon ?? fallbackIcon, badge };
   };
 
   const pushBranch = (item: NavItem, label: string, inheritedIcon?: NavItem['icon']) => {
@@ -89,7 +91,9 @@ function SidebarBody({
 
   const base = `/${slug}`;
   const nav = useMemo(() => visibleNav(me, propertyId), [me, propertyId]);
-  const { groups, entries } = useMemo(() => toGroups(nav, base), [nav, base]);
+  // "New" on Year in Review while the season runs, until the page is opened.
+  const recapBadge = useRecapNavBadge('maskani');
+  const { groups, entries } = useMemo(() => toGroups(nav, base, recapBadge), [nav, base, recapBadge]);
 
   const loc = pathname.slice(base.length) || '/';
   // The deepest matching row is the active one, so a parent and its child never both fill and a

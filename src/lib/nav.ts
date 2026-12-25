@@ -1,5 +1,5 @@
 import {
-  BarChart3, Building2, CalendarClock, DoorOpen, Droplets, FileSignature, FileUp, Gauge, Home, KeyRound, Landmark, LayoutGrid,
+  BarChart3, Building2, CalendarClock, CalendarRange, DoorOpen, Droplets, FileSignature, FileUp, Gauge, Home, KeyRound, Landmark, LayoutGrid,
   ListTree, Megaphone, Receipt, ScrollText, Settings, ShieldAlert, ShieldCheck, Tablet, Tags, UserCog, Users, Wallet,
   Wrench, Truck, type LucideIcon,
 } from 'lucide-react';
@@ -37,6 +37,8 @@ export const NAV: NavGroup[] = [
       // One inbox for every workflow that needs sign-off (central approvals engine).
       { label: 'Approvals', path: '/approvals', icon: ShieldCheck, perms: ['billing.approve', 'billing.verify', 'works.manage', 'sales.manage', 'settings.view'] },
       { label: 'Reports', path: '/reports', icon: BarChart3, perms: ['reports.view'] },
+      // The calendar year's story from the dashboard's own figures (free on every plan).
+      { label: 'Year in Review', path: '/reports/year-in-review', icon: CalendarRange, perms: ['reports.view'] },
     ],
   },
   {

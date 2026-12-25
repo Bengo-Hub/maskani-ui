@@ -5,6 +5,7 @@ import { AlertTriangle, Building2, Droplets, FileSignature, Gauge, Landmark, Tru
 import { EmptyState } from '@/components/common/empty-state';
 import { RoleFocus, rolePanels } from '@/components/dashboard/role-focus';
 import { PushPrompt } from '@/components/portal/push-prompt';
+import { YearInReviewBanner } from '@/components/dashboard/year-in-review-banner';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PageHeader } from '@/components/common/page-header';
@@ -50,6 +51,9 @@ export default function DashboardPage() {
         title="Dashboard"
         subtitle={firstName ? `Signed in as ${firstName}` : undefined}
       />
+
+      {/* Year in Review in season: right under the title so nobody misses it. */}
+      <YearInReviewBanner slug={slug} propertyId={propertyId} />
 
       {/* Caretakers and managers get resident requests as phone alerts. */}
       {can('works.manage') && <PushPrompt slug={slug} staff className="mb-5" />}
