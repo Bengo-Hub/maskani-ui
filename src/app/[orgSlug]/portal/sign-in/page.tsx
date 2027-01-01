@@ -102,7 +102,7 @@ function PortalSignIn() {
   // The answer never says which channel was used (that would reveal whether the phone has an
   // account), so the copy covers both: email when the office has one, WhatsApp otherwise.
   const sentTo = sentBy === 'whatsapp'
-    ? <>We sent a 6-digit code to <span className="font-medium text-foreground">{normalisePhone(phone)}</span> on WhatsApp.</>
+    ? <>We sent a 6-digit code to <span className="font-medium text-foreground">{normalisePhone(phone)}</span> on WhatsApp. If it does not arrive, check your email.</>
     : <>We sent a 6-digit code to the email the estate office has for you. No email on file? It went to <span className="font-medium text-foreground">{normalisePhone(phone)}</span> on WhatsApp.</>;
 
   return (

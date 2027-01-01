@@ -26,7 +26,9 @@
   `tenant_slug`, `phone`, `client_id`; same token storage and refresh as staff. The code goes to
   the member's email when they have one, otherwise WhatsApp. The code screen offers "Send it on
   WhatsApp instead", which requests again with `channel: "whatsapp"`. The copy names both
-  channels because the API never says which one it used (that would reveal the account).
+  channels because the API never says which one it used (that would reveal the account). Without the
+  tenant's own WhatsApp number or credits the code goes by email (1 January 2027), so the WhatsApp
+  copy tells people to check their email too.
 - **Gate tablet:** registered device key (stored on the device after registration by a manager) plus
   guard PIN; one silent `prompt=none` SSO probe per session is allowed, never a loop.
 - Token refresh tolerates transient failures; only a real 401 logs out.
